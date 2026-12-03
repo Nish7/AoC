@@ -32,18 +32,17 @@ sol2 :: proc(input: string) -> int {
 	for ch in input {freq[ch] += 1
 	}
 
-	charc := [6]rune{'r', 'v', 'b', 'g', 'y', 'o'}
-	res := strings.builder_make()
-	defer strings.builder_destroy(&res)
+	charc := [6]byte{'r', 'v', 'b', 'g', 'y', 'o'}
+	res := make([dynamic]byte)
+	defer delete(res)
 
 	for ch in charc {
-		for i in 0 ..< freq[ch] {
-			strings.write_rune(&res, ch)
+		for _ in 0 ..< freq[rune(ch)] {
+			append(&res, ch)
 		}
 	}
 
-	text := strings.to_string(res)
-	return sol(text)
+	return sol(string(res[:]))
 }
 
 sol :: proc(input: string) -> int {
